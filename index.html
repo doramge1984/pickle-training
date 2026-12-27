@@ -116,11 +116,11 @@ try{$('rn').value=localStorage.getItem('pickle-name')||''}catch{}
 $('rn').onchange=()=>{try{localStorage.setItem('pickle-name',$('rn').value.trim())}catch{}};
 const named=()=>{if($('rn').value.trim())return true;say('내 이름을 먼저 적어 주세요.');$('rn').focus();return false};
 const MSG={need_name:'내 이름을 먼저 적어 주세요.',taken:'방금 다른 분이 마지막 자리를 잡았습니다. 다른 링크를 골라 주세요.',gone:'이 링크는 내려갔습니다. 다른 링크를 골라 주세요.',have_one:'이미 잡은 자리가 있습니다. 바꾸려면 먼저 취소해 주세요.',own:'내가 올린 링크는 쓸 수 없습니다.',bad_url:'링크가 pickle.com/i/ 로 시작하는지 확인해 주세요.',bad_code:'수업 비밀번호가 바뀌었습니다. 새로고침한 뒤 다시 들어와 주세요.',bad_input:'이름과 남은 초대장 수를 확인해 주세요.',dup:'이미 올라온 링크입니다.',one_only:'한 사람이 하나만 올릴 수 있습니다. 바꾸려면 먼저 내려 주세요.',full:'릴레이가 가득 찼습니다. 강사에게 알려 주세요.'};
-let code='';try{code=localStorage.getItem('pickle-code')||''}catch{}
+let code='';try{localStorage.removeItem('pickle-code');code=sessionStorage.getItem('pickle-code')||''}catch{}
 const gate=$('gate'),ask=()=>{if(!gate.open){$('gn').value=$('rn').value;gate.showModal()}};gate.oncancel=e=>e.preventDefault();
 $('gf').onsubmit=async e=>{e.preventDefault();const n=$('gn').value.trim(),c=$('gc').value.trim();if(!n){$('gm').textContent='이름을 적어 주세요.';return}$('gb').disabled=true;$('gm').textContent='확인하고 있습니다.';let ok=true;try{ok=await rpc('pickle_enter',{p_code:c},true)}catch{}$('gb').disabled=false;
 if(!ok){$('gm').textContent='비밀번호가 다릅니다. 강사에게 확인해 주세요.';$('gc').select();return}
-code=c;$('rn').value=n;try{localStorage.setItem('pickle-code',c);localStorage.setItem('pickle-name',n)}catch{}$('gm').textContent='';gate.close();last='';load()};
+code=c;$('rn').value=n;try{sessionStorage.setItem('pickle-code',c);localStorage.setItem('pickle-name',n)}catch{}$('gm').textContent='';gate.close();last='';load()};
 let last='',busy=false;const say=t=>$('rs').textContent=t;
 const el=(t,o={},...k)=>{const e=Object.assign(document.createElement(t),o);e.append(...k);return e};
 const act=async(f,b,ok)=>{if(busy)return;busy=true;try{const v=await rpc(f,b);last='';await load(true);say(v==='ok'?ok:MSG[v]||'다시 해 주세요.');return v}catch{last='';say('연결되지 않았습니다. 인터넷을 확인하고 다시 해 주세요.')}finally{busy=false}};
