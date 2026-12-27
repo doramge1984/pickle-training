@@ -63,16 +63,26 @@ nav{position:sticky;top:0;z-index:3;background:var(--bg);border-bottom:1px solid
 <p class="src">근거: <a href="https://pickle.com/help/tasks/delegate">피클 도움말</a>, <a href="https://www.m-i.kr/news/articleView.html?idxno=2034555">매일일보 12월 23일</a>, <a href="https://www.itdaily.kr/news/articleView.html?idxno=243192">아이티데일리 11월 25일</a></p></div></section>
 
 <section class="band" id="start"><div class="in"><p class="time">10:05, 15분</p><h2>설치하고 화면을 익힙니다</h2>
+<style>#relay{border:2px solid var(--deep);border-radius:16px;padding:22px 18px;margin-top:24px;background:var(--card);scroll-margin-top:70px}#relay h3{font-size:24px}#rl{list-style:none;padding:0;margin:16px 0 0}#rl>li{border-top:1px solid var(--line);padding:14px 0;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}#rl .who{flex:1 1 150px}#rl .who small{display:block;color:var(--soft);font-size:15px}#rl label{display:flex;gap:10px;align-items:center;min-height:48px;cursor:pointer;font-weight:700}#rl input{width:26px;height:26px;accent-color:#2f7a41;margin:0}#rl .off{color:var(--soft)}#rl .got{flex-basis:100%;display:flex;flex-wrap:wrap;gap:8px}.rb{display:inline-flex;align-items:center;min-height:46px;box-sizing:border-box;border:2px solid var(--ink);border-radius:9px;background:none;color:var(--ink);padding:6px 16px;font-weight:700;text-decoration:none}.rb.go{background:#1d4a2a;border-color:#1d4a2a;color:#f3f9ec}#rs{min-height:1.6em;font-weight:700;margin-top:12px}#rf{border-top:2px solid var(--line);margin-top:8px;padding-top:18px;display:grid;gap:12px}@media(min-width:800px){#rf .fl{display:grid;grid-template-columns:2fr 1fr 1fr;gap:14px}}#rf .fl label{display:block;font-weight:700;font-size:16px;margin-bottom:10px}#rf .fl input,#rf .fl select{display:block;width:100%;box-sizing:border-box;min-height:48px;margin-top:4px;border:2px solid var(--soft);border-radius:9px;padding:8px 12px;font:inherit;background:var(--bg);color:var(--ink)}select:focus-visible{outline:3px solid var(--stop);outline-offset:2px}</style>
+<div id="relay"><h3>초대 링크 릴레이</h3>
+<p style="margin-top:6px"><b>내가 쓸게요</b>를 체크하면 자리가 잡히고 링크가 나타납니다. 가입한 뒤 내 링크를 올리면 다음 분이 이어서 씁니다. 한 사람이 한 자리만 잡습니다.</p>
+<ul id="rl"></ul><p id="rs" role="status">초대 링크를 불러오고 있습니다.</p>
+<form id="rf"><h3 style="font-size:20px">가입했다면 내 링크를 올려 주세요</h3>
+<p>피클 채팅 화면 위쪽의 <b>초대</b>를 누르고 링크를 복사해 붙여 넣습니다. 이미 피클을 쓰는 분도 올려 주세요.</p>
+<div class="fl"><label>내 초대 링크<input id="ru" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://pickle.com/i/..." required></label><label>별명<input id="rn" maxlength="10" autocomplete="off" placeholder="예: 앞줄 하늘" required></label><label>남은 초대장 수<select id="rc" required><option value="">앱에서 확인</option><option value="1">1명</option><option value="2">2명</option><option value="3">3명</option><option value="4">4명</option><option value="5">5명</option></select></label></div>
+<button class="rb go" id="rg" style="justify-self:start">릴레이에 올리기</button></form>
+<p class="src">실명이나 전화번호는 적지 마세요. 링크는 올린 지 48시간이 지나면 이 화면에서 사라집니다. 초대 링크를 연 번호와 가입할 때 인증하는 번호가 같아야 합니다.</p></div>
 <style>.dl{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}.dl a{background:var(--deep);color:#f3f9ec;text-decoration:none;font-weight:700;border-radius:10px;padding:12px 20px;min-height:48px}
 .shots{display:grid;gap:34px 30px;margin-top:28px}@media(min-width:640px){.shots{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(min-width:1000px){.shots{grid-template-columns:repeat(4,minmax(0,1fr))}}.shots h3{margin-bottom:6px}.shots ol{padding-inline-start:1.3em}.shots li{margin-bottom:4px}.shot{display:block;width:100%;max-width:330px;height:auto;border:2px solid #15251a;border-radius:22px;margin-top:14px}</style>
 <div class="dl"><a href="https://apps.apple.com/kr/app/id6795790129">아이폰, 앱스토어</a><a href="https://play.google.com/store/apps/details?id=com.pickle.client">안드로이드, 플레이스토어</a><a href="https://pickle.com/ko">컴퓨터, pickle.com</a></div>
 <p class="src">초대 링크가 있으면 링크를 먼저 연 다음 설치합니다. 컴퓨터용은 pickle.com의 앱 다운로드에서 받으며, Windows 11(24H2 이상)과 애플 실리콘 맥에서 쓸 수 있다고 알려져 있습니다. 오늘은 휴대폰으로 합니다.</p>
 <div class="two"><div><h3>따라 하기</h3><ul class="todo">
-<li><label><input type="checkbox" id="s1"><span>강사가 보여 드리는 초대 링크를 엽니다. 주소가 <b>pickle.com</b>으로 시작하는지 봅니다.</span></label></li>
+<li><label><input type="checkbox" id="s1"><span>위의 <a href="#relay">초대 링크 릴레이</a>에서 자리를 잡고 링크를 엽니다. 주소가 <b>pickle.com</b>으로 시작하는지 봅니다.</span></label></li>
 <li><label><input type="checkbox" id="s2"><span>스토어에서 앱을 설치합니다. 만든 곳이 <b>Pickle, Inc.</b>인지 확인합니다. 이름이 비슷한 앱이 많습니다.</span></label></li>
 <li><label><input type="checkbox" id="s3"><span>계정을 골라 가입합니다. 동의 화면은 읽고 넘어갑니다.</span></label></li>
 <li><label><input type="checkbox" id="s4"><span>연락처, 사진 접근 요청이 나오면 오늘은 <b>허용하지 않습니다</b>.</span></label></li>
-<li><label><input type="checkbox" id="s5"><span>피클의 이름과 목소리를 정합니다. 나중에 위쪽의 피클 모습을 눌러 바꿀 수 있습니다.</span></label></li></ul></div>
+<li><label><input type="checkbox" id="s5"><span>피클의 이름과 목소리를 정합니다. 나중에 위쪽의 피클 모습을 눌러 바꿀 수 있습니다.</span></label></li>
+<li><label><input type="checkbox" id="s6"><span>내 초대 링크를 <a href="#relay">릴레이</a>에 올려 다음 분께 넘깁니다.</span></label></li></ul></div>
 <div><h3>아래쪽 탭</h3><p class="lead" style="margin-top:4px">글자 없이 그림만 보입니다. 하나씩 눌러 보세요.</p><table><tbody><tr><td>말풍선</td><td>기본 채팅. 부탁하고 통화하는 곳</td></tr><tr><td>나침반</td><td>둘러보기. 맡길 일을 추천하는 곳</td></tr><tr><td>사람 목록</td><td>연락처. 앱 버전에 따라 없을 수 있음</td></tr><tr><td>상자</td><td>보관함. 주고받은 사진과 파일</td></tr><tr><td>사람</td><td>나의 피클. 연결, 공개 범위, 사용량</td></tr></tbody></table><img class="shot" src="img/tabs.jpg" width="780" height="1150" alt="피클 기본 채팅 화면. 아래쪽 탭 네 개에 빨간 테두리"><p style="margin-top:14px">왼쪽 위 메뉴의 <b>추가 대화</b>에는 피클이 건 전화 기록이 남습니다.</p></div></div>
 <div class="say"><b>첫인사</b><p>안녕. 나는 어르신께 스마트폰을 가르치는 강사야. 앞으로 짧고 쉬운 말로 대답해 줘.</p></div>
 <p class="src">한국 계정은 하루 사용량 한도가 있고 매일 새벽 4시에 초기화됩니다. 쓴 양은 나의 피클 맨 위에서 봅니다. 가입을 마치면 전체 초기화 티켓 1장을 받습니다. 한국에서는 만 16세부터 쓸 수 있습니다. 근거: <a href="https://pickle.com/help/start/app-layout">화면 구성</a>, <a href="https://pickle.com/help/credits/usage-credits">사용량 한도</a>, <a href="https://pickle.com/help/credits/reset-tickets">초기화 티켓</a>, <a href="https://pickle.com/help/account/edit-account">나이 기준</a></p>
@@ -128,7 +138,7 @@ nav{position:sticky;top:0;z-index:3;background:var(--bg);border-bottom:1px solid
 <p class="src">친구가 3명이 되면 전체 초기화 티켓 3장을 받습니다. 화면 출처: 피클 공식 도움말. 근거: <a href="https://pickle.com/help/privacy/sharing-settings">정보 공개 범위</a>, <a href="https://pickle.com/help/credits/reset-tickets">초기화 티켓</a></p></div></section>
 
 <section class="band lime" id="call"><div class="in"><p class="time">11:10, 15분</p><h2>실습 4. 옆 사람에게 대신 전화를 겁니다</h2>
-<p class="lead">가게나 고객센터가 아니라 짝꿍에게 겁니다. 두 사람이 역할을 바꿔 한 번씩 합니다. 서로 번호를 알려 줘도 되는지 먼저 묻습니다.</p>
+<p class="lead"><b>실제 가게나 고객센터에는 걸지 않고</b> 짝꿍끼리 서로 겁니다. 식당 예약은 예시로만 봅니다. 두 사람이 역할을 바꿔 한 번씩 합니다. 서로 번호를 알려 줘도 되는지 먼저 묻습니다.</p>
 <div class="two"><div><h3>부탁하는 사람</h3><div class="say"><b>부탁 문장</b><p>동료 [이름]에게 전화해서 내일 [11시 30분]에 점심이 괜찮은지 물어봐 줘.
 안 된다고 하면 가능한 시간을 물어봐.
 번호는 [짝꿍 번호]야.
@@ -137,6 +147,10 @@ nav{position:sticky;top:0;z-index:3;background:var(--bg);border-bottom:1px solid
 <div class="say"><b>짝꿍에게 걸기 어렵다면 나에게</b><p>연습해 보고 싶어. 지금 내 휴대폰으로 전화해서 내일 할 일을 하나만 물어봐 줘.</p></div>
 <ul class="todo"><li><label><input type="checkbox" id="c4"><span><b>추가 대화</b>에서 통화 기록을 열고, 실제 통화와 피클의 보고가 같은지 비교합니다.</span></label></li></ul>
 <div class="stopbox"><b>보이스피싱 교육과 꼭 이어서 설명하세요</b>피클의 전화는 모르는 02 번호로 걸려 와 지인이 피싱으로 오해한 일이 있습니다. 어르신께는 이렇게 알려 드립니다. “AI 비서라고 말해도 바로 믿지 마세요. 돈, 인증번호, 계좌 이야기가 나오면 끊고, 아는 번호로 직접 거세요.”</div>
+<h3 style="margin-top:34px">가게에서는 피클 전화를 안 받을 수도 있습니다</h3>
+<p style="margin-top:8px">식당 예약은 되는 곳도 있습니다. 하지만 음식점에서 AI 전화를 스팸으로 알고 끊은 일이 있었고, 업계는 장난 전화와 노쇼를 걱정합니다. 병원에서는 AI가 같은 질문을 되풀이해 상담이 두 배 넘게 길어진 사례도 보도됐습니다.</p>
+<ul class="todo"><li><label><input type="checkbox" id="c5"><span>정말 갈 곳만 예약하고, 여러 가게에 한꺼번에 걸게 하지 않습니다.</span></label></li><li><label><input type="checkbox" id="c6"><span>가게가 끊거나 거절하면 다시 걸게 하지 않고 <b>직접 전화</b>합니다.</span></label></li><li><label><input type="checkbox" id="c7"><span>예약됐다고 해도 날짜, 시간, 인원, 이름을 가게에 확인합니다.</span></label></li><li><label><input type="checkbox" id="c8"><span>못 가게 되면 바로 직접 취소합니다.</span></label></li></ul>
+<p class="src">근거: <a href="https://aimatters.co.kr/news-report/65470/">AI매터스 12월 정리</a>, <a href="https://m.news.nate.com/view/20261214n20443">외식업계 반응 12월 14일</a>, <a href="https://www.bloter.net/news/articleView.html?idxno=681310">블로터 체험 기사</a></p>
 <p style="margin-top:22px"><b>전화를 받는 사람도 생각합니다.</b> 물어볼 것은 모아서 한 번에 묻고, 감사나 사과처럼 마음을 전하는 전화는 직접 겁니다.</p>
 <h3 style="margin-top:34px">지금은 막혀 있는 곳</h3>
 <table class="stack"><thead><tr><th>어디</th><th>무엇이 안 되나</th><th>대신 이렇게</th></tr></thead><tbody>
@@ -211,6 +225,27 @@ $('no').onclick=()=>end('거절하셨어요. 전화하지 않았고, 아무 일�
 for(const s of document.querySelectorAll('.say')){const b=document.createElement('button');b.type='button';b.textContent='복사하기';b.onclick=async()=>{const p=s.querySelector('p');try{await navigator.clipboard.writeText(p.textContent);b.textContent='복사했어요'}catch{const r=document.createRange();r.selectNodeContents(p);const g=getSelection();g.removeAllRanges();g.addRange(r);b.textContent='선택됐어요. 꾹 눌러 복사하세요'}setTimeout(()=>b.textContent='복사하기',2500)};s.append(b)}
 const K='pickle-kt-1';let st={};try{st=JSON.parse(localStorage.getItem(K))||{}}catch{}
 for(const c of document.querySelectorAll('input[type=checkbox]')){c.checked=!!st[c.id];c.onchange=()=>{st[c.id]=c.checked;try{localStorage.setItem(K,JSON.stringify(st))}catch{}}}
+// 초대 링크 릴레이. 아래 키는 공개용이며, 정해진 다섯 가지 함수만 부를 수 있습니다.
+const API='https://bklnkahbuglnrxpohgmm.supabase.co/rest/v1/rpc/',KEY='sb_publishable_iNyZyK0aRV0AeaFe6u2RFw_D2IiE-QP';
+let tk;try{tk=localStorage.getItem('pickle-relay')}catch{}
+if(!tk){tk=crypto.randomUUID?crypto.randomUUID():'10000000-1000-4000-8000-100000000000'.replace(/[018]/g,c=>(+c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>+c/4).toString(16));try{localStorage.setItem('pickle-relay',tk)}catch{}}
+const rpc=async(f,b={})=>{const x=await fetch(API+f,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({p_token:tk,...b})});if(!x.ok)throw 0;return x.json()};
+const MSG={taken:'방금 다른 분이 마지막 자리를 잡았습니다. 다른 링크를 골라 주세요.',gone:'이 링크는 내려갔습니다. 다른 링크를 골라 주세요.',have_one:'이미 잡은 자리가 있습니다. 바꾸려면 먼저 취소해 주세요.',own:'내가 올린 링크는 쓸 수 없습니다.',bad_url:'링크가 pickle.com/i/ 로 시작하는지 확인해 주세요.',bad_input:'별명과 남은 초대장 수를 확인해 주세요.',dup:'이미 올라온 링크입니다.',one_only:'한 사람이 하나만 올릴 수 있습니다. 바꾸려면 먼저 내려 주세요.',full:'릴레이가 가득 찼습니다. 강사에게 알려 주세요.'};
+let last='',busy=false;const say=t=>$('rs').textContent=t;
+const el=(t,o={},...k)=>{const e=Object.assign(document.createElement(t),o);e.append(...k);return e};
+const act=async(f,b,ok)=>{if(busy)return;busy=true;try{const v=await rpc(f,b);last='';await load(true);say(v==='ok'?ok:MSG[v]||'다시 해 주세요.');return v}catch{last='';say('연결되지 않았습니다. 인터넷을 확인하고 다시 해 주세요.')}finally{busy=false}};
+function draw(L){const has=L.some(x=>x.mine);$('rl').replaceChildren(...L.map(x=>{const left=Math.max(0,x.seats-x.used);
+const li=el('li',{},el('div',{className:'who'},el('b',{textContent:x.label}),el('small',{textContent:left?`남은 자리 ${left}명`:'자리가 다 찼습니다'})));
+if(x.own)li.append(el('span',{className:'off',textContent:'내가 올린 링크'}),el('button',{type:'button',className:'rb',textContent:'내리기',onclick:()=>act('pickle_remove',{},'내 링크를 내렸습니다.')}));
+else if(x.mine||(left&&!has)){const c=el('input',{type:'checkbox',checked:x.mine});c.onchange=()=>{if(c.checked)act('pickle_claim',{p_link:x.id},'자리를 잡았습니다. 초대 링크를 열어 주세요.');else act('pickle_release',{p_broken:false},'자리를 돌려놓았습니다.')};li.append(el('label',{},c,'내가 쓸게요'))}
+else li.append(el('span',{className:'off',textContent:left?'다른 분을 위해 남겨 둡니다':'사용 중'}));
+if(x.mine)li.append(el('div',{className:'got'},el('a',{className:'rb go',href:x.url,target:'_blank',rel:'noopener',textContent:'초대 링크 열기'}),el('button',{type:'button',className:'rb',textContent:'링크가 안 돼요',onclick:()=>act('pickle_release',{p_broken:true},'이 링크를 닫았습니다. 다른 링크를 골라 주세요.')})));
+return li}));
+const open=L.reduce((n,x)=>n+(x.own?0:Math.max(0,x.seats-x.used)),0);
+return has?'잡은 자리가 있습니다. 링크를 열어 가입해 주세요.':open?`지금 쓸 수 있는 자리가 ${open}개 있습니다.`:'지금은 빈자리가 없습니다. 새 링크가 올라오면 여기에 바로 나타납니다.'}
+async function load(q){try{const L=await rpc('pickle_list'),j=JSON.stringify(L);if(j!==last){last=j;const m=draw(L);if(!q)say(m)}}catch{if(!last)$('rs').innerHTML='여기서는 릴레이에 연결할 수 없습니다. <a href="https://doramge1984.github.io/pickle-training/#relay">수강생용 웹페이지</a>에서 열어 주세요.';}}
+$('rf').onsubmit=async e=>{e.preventDefault();$('rg').disabled=true;const v=await act('pickle_add',{p_url:$('ru').value,p_label:$('rn').value,p_seats:+$('rc').value},'올렸습니다. 다음 분이 이어서 쓸 수 있습니다.');if(v==='ok')$('rf').reset();$('rg').disabled=false};
+load();setInterval(()=>{if(!document.hidden&&!busy)load()},5000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
 }
 </script>
 </body></html>
